@@ -95,13 +95,15 @@ save_mdkv(doc, "doc.mdkv")
 loaded = load_mdkv("doc.mdkv")
 validate_document(loaded)
 
-# access and remove
+# access the track
 track = loaded.get_track("primary")
-removed = loaded.remove_track("primary")
 
 # write each track to its own .md file
 from pathlib import Path
 written = export_to_files(loaded, Path("out_tracks"), include_track_types=["primary", "commentary"])
+
+# remove the track after exporting it
+removed = loaded.remove_track("primary")
 ```
 
 ### JSON serialization
