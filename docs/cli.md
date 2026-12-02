@@ -40,7 +40,10 @@ uv run mdkv validate doc.mdkv
 uv run mdkv validate doc.mdkv --json
 ```
 
-JSON output returns `{"ok": true, "issues": [...]}` or `{"ok": false, "error": "..."}`.
+When the file loads, `--json` writes `{"ok": true, "issues": [...]}` or
+`{"ok": false, "error": "..."}` to stdout. If loading fails, such as when the
+file is missing, the command exits 1, writes `ERROR: ...` to stderr, and leaves
+stdout empty. Check the exit status and stderr when using this command in automation.
 
 ### Info with table format
 
