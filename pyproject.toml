@@ -35,6 +35,10 @@ dev = [
 [project.scripts]
 mdkv = "mdkv.cli:main"
 
+[tool.uv]
+# Use the published wheel for the Python 3.15 contributor environment.
+constraint-dependencies = ["pyyaml>=6.0.4; python_version >= '3.15'"]
+
 [tool.setuptools]
 include-package-data = false
 packages = [
