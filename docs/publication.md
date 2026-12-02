@@ -35,13 +35,13 @@ absolute path of your MDKV checkout, then register a detached copy.
 git clone https://github.com/docxology/template.git mdkv-template-runner
 cd mdkv-template-runner
 git checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
-uv sync --locked --python 3.14
+uv sync --locked --no-dev --python 3.14
 project=projects/working/mdkv
 mkdir -p projects/working
 git -C "$MDKV_CHECKOUT" worktree add --detach "$PWD/$project" HEAD
-uv run python "$project/scripts/01_prepare_manuscript.py"
-uv run python scripts/pipeline/stage_03_render.py --project working/mdkv
-uv run python scripts/pipeline/stage_04_validate.py --project working/mdkv
+uv run --no-sync python "$project/scripts/01_prepare_manuscript.py"
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/mdkv
+uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/mdkv
 ```
 
 Inspect `$project/output/pdf/mdkv_combined.pdf` and
