@@ -20,7 +20,7 @@ import zlib
 from collections.abc import Callable, Iterator
 from datetime import datetime
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import yaml
 
@@ -53,7 +53,7 @@ class _ManifestLoader(yaml.SafeLoader):
         self._nodes = 0
 
     def compose_node(self, parent: Any, index: Any) -> Any:
-        peek = cast(Callable[[], yaml.Event | None], self.peek_event)
+        peek: Callable[[], yaml.Event | None] = self.peek_event
         event = peek()
         if isinstance(event, yaml.AliasEvent) or getattr(event, "anchor", None) is not None:
             raise yaml.YAMLError("manifest YAML anchors and aliases are not allowed")
