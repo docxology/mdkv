@@ -49,7 +49,7 @@ Verify with `scripts_status.py`.
 
 ## Gotchas (local env, 2026-08-31)
 
-- Historical report (2026-08-31): Python 3.14/pydantic-core 2.33.2 failed locally; a Python 3.12 workaround was used then. This is not current advice: `.python-version` now selects 3.15 and the refreshed lock was installed successfully on 3.15.2 during the 2026-11-07 audit. Do not change the pin to revive an old workaround.
+- The contributor pin selects CPython 3.15. Run `uv sync --locked --extra dev` to prepare its locked environment. The [publication guide](docs/publication.md) uses a separate Python 3.14 renderer.
 
 ## Round 2 additions (2026-08-31)
 
