@@ -68,8 +68,8 @@ Path("combined.md").write_text(combined_md, encoding="utf-8")
 uv run mdkv init --title "Paper" --author "Author" --out paper.mdkv
 
 # 2) Add tracks
-uv run mdkv add-track paper.mdkv --id ru --type translation --lang ru --content "# Резюме\n..."
-uv run mdkv add-track paper.mdkv --id zh --type translation --lang zh --content "# 摘要\n..."
+uv run mdkv add-track paper.mdkv --id ru --type translation --lang ru --content $'# Резюме\n...'
+uv run mdkv add-track paper.mdkv --id zh --type translation --lang zh --content $'# 摘要\n...'
 uv run mdkv add-track paper.mdkv --id commentary --type commentary --content "Editors: tighten abstract."
 uv run mdkv add-track paper.mdkv --id code --type code --content '```bash
 uv run pytest -q
