@@ -17,10 +17,10 @@
 ## Layout map
 
 - `mdkv/core/` — model, validation, and history. See the [core guide](mdkv/core/README.md).
-- `mdkv/services/` — diff, export, pandoc_export, search, stats.
-- `mdkv/storage/` — io, schema (zip container persistence).
+- `mdkv/services/` — search, export, diff, and stats. See the [services guide](mdkv/services/README.md).
+- `mdkv/storage/` — manifest schema and container I/O. See the [storage guide](mdkv/storage/README.md).
 - `mdkv/cli/` — Click entry point. See the [CLI guide](mdkv/cli/README.md).
-- `mdkv/gui/` — local GUI server (`run_gui.py`) + static assets.
+- `mdkv/gui/` — local GUI server and browser assets. See the [GUI guide](mdkv/gui/README.md).
 - `tests/` — pytest suite. See the [test map](tests/README.md).
 
 ## Gotchas
@@ -36,9 +36,10 @@
 
 ## Folder guidance
 
-Use this guide for `mdkv/services/`, `mdkv/storage/`, `mdkv/gui/`,
-`mdkv/common/`, `mdkv/locales/`, `demo/`, and the generated `library/_built/`
-directory. Start with the [examples guide](examples/README.md) or the
+Use this guide for `mdkv/locales/`, `demo/`, and the generated
+`library/_built/` directory. For `mdkv/common/`, see the
+[logged workflow](examples/logged_workflow.py) and [logging test](tests/test_logging.py).
+Start with the [examples guide](examples/README.md) or the
 [documentation guide](docs/README.md) when working there. Run
 [`scripts_status.py`](scripts_status.py) to check the source version or run
 focused tests with `--tests` and pytest arguments.
