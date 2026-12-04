@@ -16,10 +16,10 @@
 
 ## Layout map
 
-- `mdkv/core/` — model, errors, history, registry, validate.
+- `mdkv/core/` — model, validation, and history. See the [core guide](mdkv/core/README.md).
 - `mdkv/services/` — diff, export, pandoc_export, search, stats.
 - `mdkv/storage/` — io, schema (zip container persistence).
-- `mdkv/cli/` — Click-based CLI entrypoint (`mdkv.cli`; also `python -m mdkv`).
+- `mdkv/cli/` — Click entry point. See the [CLI guide](mdkv/cli/README.md).
 - `mdkv/gui/` — local GUI server (`run_gui.py`) + static assets.
 - `tests/` — pytest suite. See the [test map](tests/README.md).
 
@@ -34,12 +34,14 @@
 - `_built/` and `paper/_bundle/` are generated artifacts; regenerate via the
   build scripts rather than hand-editing.
 
-## Undocumented subfolders (fleet note, 2026-08-29)
+## Folder guidance
 
-`mdkv/*` subpackages (`cli`, `core`, `services`, `storage`, `gui`, `common`),
-`mdkv/locales/*`, `demo/`, `library/_built/` carry no per-folder
-AGENTS/README pairs beyond this file; `examples/` and `docs/` have READMEs.
-Verify with `scripts_status.py`.
+Use this guide for `mdkv/services/`, `mdkv/storage/`, `mdkv/gui/`,
+`mdkv/common/`, `mdkv/locales/`, `demo/`, and the generated `library/_built/`
+directory. Start with the [examples guide](examples/README.md) or the
+[documentation guide](docs/README.md) when working there. Run
+[`scripts_status.py`](scripts_status.py) to check the source version or run
+focused tests with `--tests` and pytest arguments.
 
 ## Status pointers (2026-08-31)
 
