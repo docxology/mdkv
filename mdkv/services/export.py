@@ -83,7 +83,7 @@ def to_html(
 ) -> str:
     """Render HTML from ``doc``.
 
-    By default renders only the ``primary`` track (backward-compatible).
+    By default renders all ``primary`` tracks in document order.
     If ``include_track_types`` is provided, renders those track types instead.
     If ``metadata_header`` is True, includes YAML frontmatter in the source
     before rendering (useful for standalone HTML documents).
