@@ -33,7 +33,7 @@ uv run mdkv update-track doc.mdkv --id commentary --content "Updated note"
 # export selected track types to Markdown
 uv run mdkv export-tracks doc.mdkv --types primary,commentary > exported.md
 
-# export HTML of primary track
+# export all primary tracks as HTML
 uv run mdkv export --html doc.mdkv > primary.html
 
 # launch GUI
