@@ -78,27 +78,30 @@ def diff_documents(doc_a: MDKVDocument, doc_b: MDKVDocument) -> DiffResult:
         result.version_changed = [doc_a.version, doc_b.version]
     if doc_a.created != doc_b.created:
         result.created_changed = [doc_a.created.isoformat(), doc_b.created.isoformat()]
-    if doc_a.track_ids != doc_b.track_ids:
-        result.track_order_changed = [doc_a.track_ids, doc_b.track_ids]
+    track_order_a, track_order_b = doc_a.track_ids, doc_b.track_ids
+    if track_order_a != track_order_b:
+        result.track_order_changed = [track_order_a, track_order_b]
 
     # Tracks
     ids_a = set(doc_a.tracks)
     ids_b = set(doc_b.tracks)
     result.tracks_added = sorted(ids_b - ids_a)
     result.tracks_removed = sorted(ids_a - ids_b)
-    for tid in sorted(ids_a & ids_b):
+    for tid in ids_a & ids_b:
         ta, tb = doc_a.tracks[tid], doc_b.tracks[tid]
         if (ta.content != tb.content
                 or ta.track_type != tb.track_type
                 or ta.language != tb.language
                 or ta.path != tb.path):
             result.tracks_modified.append(tid)
+    result.tracks_modified.sort()
 
     # Metadata
     meta_a, meta_b = doc_a.metadata, doc_b.metadata
-    result.metadata_added = sorted(set(meta_b) - set(meta_a))
-    result.metadata_removed = sorted(set(meta_a) - set(meta_b))
-    for k in sorted(set(meta_a) & set(meta_b)):
+    keys_a, keys_b = set(meta_a), set(meta_b)
+    result.metadata_added = sorted(keys_b - keys_a)
+    result.metadata_removed = sorted(keys_a - keys_b)
+    for k in sorted(keys_a & keys_b):
         if meta_a[k] != meta_b[k]:
             result.metadata_changed.append({"key": k, "from": meta_a[k], "to": meta_b[k]})
 
