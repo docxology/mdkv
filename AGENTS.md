@@ -21,7 +21,7 @@
 - `mdkv/storage/` — io, schema (zip container persistence).
 - `mdkv/cli/` — Click-based CLI entrypoint (`mdkv.cli`; also `python -m mdkv`).
 - `mdkv/gui/` — local GUI server (`run_gui.py`) + static assets.
-- `tests/` — pytest suite (cli, gui, export, search, storage, redteam, ...).
+- `tests/` — pytest suite. See the [test map](tests/README.md).
 
 ## Gotchas
 
@@ -37,7 +37,7 @@
 ## Undocumented subfolders (fleet note, 2026-08-29)
 
 `mdkv/*` subpackages (`cli`, `core`, `services`, `storage`, `gui`, `common`),
-`mdkv/locales/*`, `demo/`, `tests/`, `library/_built/` carry no per-folder
+`mdkv/locales/*`, `demo/`, `library/_built/` carry no per-folder
 AGENTS/README pairs beyond this file; `examples/` and `docs/` have READMEs.
 Verify with `scripts_status.py`.
 
