@@ -304,7 +304,11 @@ def save_mdkv(
             if stream.tell() > MAX_ARCHIVE_BYTES:
                 raise ValidationError("compressed archive size exceeds limit")
             if mode is not None:
-                os.fchmod(stream.fileno(), mode)
+                if hasattr(os, "fchmod"):
+                    os.fchmod(stream.fileno(), mode)
+                else:
+                    # Windows Python 3.11 and 3.12 only support path-based chmod.
+                    os.chmod(temporary, mode)
         os.replace(temporary, output_path)
     finally:
         temporary.unlink(missing_ok=True)
