@@ -81,8 +81,11 @@ own edits, switches and saves, not another client's operations.
 
 The editor changes one canonical track, independently of preview selection.
 Unchanged saves preserve exact stored text. Edited HTML textareas normalize line
-endings; revision history is not recorded automatically. Installed library
-examples load read-only in memory and require an explicit local Save As path.
+endings; revision history is not recorded automatically. Opening an installed
+library example creates an editable document in memory without a backing
+path. Use Save As to write the edited document to a separate local file.
+The installed YAML definition remains read-only in this workflow. See
+the GUI REST API section in the [usage guide](usage.md) for the open and save requests.
 
 ## Search and native converters
 
