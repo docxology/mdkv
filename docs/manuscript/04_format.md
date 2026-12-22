@@ -154,7 +154,9 @@ Combined exports concatenate track bodies in manifest order with informational a
 
 ## The Paper as a Reproducible MDKV Bundle
 
-Use `paper/build_paper_bundle.sh --no-clone` to package the explicitly attributed authored source. The following manifest illustrates the same model:
+Use `paper/build_paper_bundle.sh --no-clone` to package the numbered
+manuscript. This canonical build emits both `primary` and `references`.
+The hand-authored example below shows a minimal primary-only container.
 
 1) Create `manifest.yaml` with at least one primary track and metadata:
 
