@@ -23,7 +23,9 @@ Top‑level fields (required unless noted):
 Track object fields:
 
 - `track_id`: string (unique within the document)
-- `track_type`: one of `primary`, `translation`, `commentary`, `code`, `reference`, `media_ref`, `revision`
+- `track_type`: string. Built-in values are `primary`, `translation`,
+  `commentary`, `code`, `reference`, `media_ref`, and `revision`. Custom
+  values must be registered in the current Python process.
 - `language`: string or null (BCP‑47/ISO‑639 recommended for linguistic content)
 - `path`: a relative POSIX path below `tracks/`, without empty, dot, parent, backslash or NUL components; paths SHOULD end with `.md`.
 
@@ -64,7 +66,7 @@ Track descriptor overview:
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `track_id` | string | yes | Unique within the document |
-| `track_type` | enum | yes | One of `primary, translation, commentary, code, reference, media_ref, revision` |
+| `track_type` | string | yes | Built-in name or custom name registered in the current process |
 | `language` | string or null | no | BCP‑47 recommended for linguistic tracks |
 | `path` | string | yes | Must start with `tracks/` |
 
@@ -196,11 +198,16 @@ MDKV’s base validator enforces:
 
 - Presence of `title`, `authors`, and at least one `primary` track
 - Track `path` begins with `tracks/`
-- `track_type` is one of the supported values
+- `track_type` is a built-in name or is registered in the current process
 - `track_id` is non‑empty and unique
 - `language` is a string or null; BCP-47 is recommended, not syntactically enforced
 
-The intentionally small rule set preserves extensibility while ensuring minimal integrity guarantees for downstream services.
+The validator raises `ValidationError` for structural errors and returns
+editorial warnings when the structure passes. For version strings it accepts
+`MAJOR.MINOR` and `MAJOR.MINOR.PATCH`, each with an optional suffix beginning
+with `-` or `+` and at least one more character. Other nonempty versions warn. The
+manifest stores the track type name. Custom type registration and optional
+warning callbacks belong to the application process.
 
 Implementation note: the reference validator checks for the presence of a track whose `track_type` is `primary` (`mdkv/core/validate.py`), matching the rule above rather than requiring the specific id `primary`.
 
