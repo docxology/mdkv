@@ -19,7 +19,9 @@ Top-level fields:
 Track object fields:
 
 - `track_id`: string (required, unique)
-- `track_type`: one of `primary`, `translation`, `commentary`, `code`, `reference`, `media_ref`, `revision`
+- `track_type`: string. Built-in values are `primary`, `translation`,
+  `commentary`, `code`, `reference`, `media_ref`, and `revision`. Custom
+  values must be registered in the current Python process.
 - `language`: string or null (optional). BCP-47/ISO-639 suggested for linguistic tracks
 - `path`: safe relative POSIX file path below `tracks/`; no empty/dot/parent/backslash/NUL components
 
@@ -54,6 +56,9 @@ Each file contains the UTF-8 Markdown for that track.
 
 ## Validation rules
 
+If the structure passes, `validate_document(doc)` returns a list of warnings.
+It raises `ValidationError` when it finds structural errors.
+
 ### ERROR-level (cause validation failure)
 
 - `title` and `authors` must be present
@@ -67,16 +72,19 @@ Each file contains the UTF-8 Markdown for that track.
 - Track content is empty (whitespace-only)
 - Code tracks (`track_type: code`) contain no fenced code blocks (```)
 - Translation tracks (`track_type: translation`) have no language set
-- Version string does not follow semver format (`MAJOR.MINOR[.PATCH]`)
+- A nonempty version falls outside `MAJOR.MINOR` or `MAJOR.MINOR.PATCH`, each
+  optionally followed by `-` or `+` and at least one more character
 - Multiple primary tracks exist (expected exactly 1)
-- Reserved track_id values (`all`, `none`, `null`, `true`, `false`, `""`) — case-insensitive — may cause GUI or CLI confusion
+- Reserved track_id values (`all`, `none`, `null`, `true`, `false`) — case-insensitive — may cause GUI or CLI confusion
 
 ### Single-track validation
 
-`validate_track(track)` validates a single track in isolation, checking:
-reserved IDs, empty content, code tracks without fences, and translation
-tracks without language.  Returns WARN-level issues.  Available from both
-the Python API and the GUI (`GET /api/validate-track?track_id=...`).
+`validate_track(track)` rechecks a single `Track` and raises
+`ValidationError` if its structure is invalid or the argument is of another
+type. A structurally valid track can return warnings for reserved IDs, empty
+content, code without fences, translation without language, and messages from
+registered content callbacks. Single-track validation is available from the
+Python API and the GUI (`GET /api/validate-track?track_id=...`).
 
 ## Error handling
 
