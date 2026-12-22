@@ -1,9 +1,9 @@
 # Implications for Governance and Reproducibility
 
-- Governance: `revision` + metadata expose intent and review structure.
-- Reproducibility: deterministic export + manifest versioning.
+- Governance: Revision tracks and metadata can record editorial intent and review structure.
+- Reproducibility: Fixed inputs and renderer versions support deterministic text exports, and the manifest records the document version.
 - Interoperability: ubiquitous primitives (ZIP, YAML, Markdown).
-- Diff‑friendliness: semantic separation reduces merge conflicts.
+- Editing: Separate tracks let collaborators compare language versions and commentary independently.
 - Extensibility: add track types/exporters without core changes.
 - Supply-chain clarity: explicit manifests, source hashes and runtime records make a specific bundle auditable; deterministic text composition is not a byte-reproducible build certification.
 
@@ -28,12 +28,12 @@ comparative benchmark, empirical validation of an active-inference model, or
 measured improvement in governance, collaboration, cognition or merge-conflict rates. The use-case
 benefits are design motivations and hypotheses, not experimental findings.
 
-For implementation assurance, the repository's versioned release receipt records
-the exact runtime, commands, source binding and observed checks. Statement
-coverage measures executed statements, not conformance completeness or security.
-The defensive review models a malicious document supplier and a website
-attempting access to the loopback GUI; hostile same-user processes, collaborative
-concurrency and external Pandoc/LaTeX resource policies remain outside that model.
+The [verification guide](https://github.com/docxology/mdkv/blob/main/docs/verification.md)
+describes the tracked CI jobs and their runtime requirements. The bundle metadata
+in Appendix C records the specific builder revision, inputs, and package versions
+used for a paper build. Statement coverage measures executed statements.
+The repository's [security model](https://github.com/docxology/mdkv/blob/main/docs/security.md#threat-model)
+describes the supported defensive boundaries and their scope.
 History helpers are standalone in-memory objects; MDKV does not automatically
 persist edits as revision history. Unknown ZIP members and unknown manifest keys
 are not preserved by model-based save/load roundtrips.

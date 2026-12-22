@@ -12,11 +12,20 @@ uv run mdkv --help
 
 ## Create, Inspect, Validate
 
+`init` writes a document with an initial English `primary` track. `info`
+prints JSON by default. Use `info --format table` for a human-readable
+summary or `list-tracks` for a JSON track list.
+
 ```bash
 uv run mdkv init --title "Doc" --author "You" --out doc.mdkv
 uv run mdkv info doc.mdkv
-uv run mdkv validate doc.mdkv
+uv run mdkv validate doc.mdkv --json
 ```
+
+For a loaded document, validation emits `ok: true` and an `issues` list
+when the checks pass with or without warnings. A validation error emits
+`ok: false` and an `error` message and exits with status 1. See
+[validation rules](https://github.com/docxology/mdkv/blob/main/docs/manuscript/09_validation.md) for the checks this command applies.
 
 ## Track Operations
 
@@ -24,8 +33,13 @@ uv run mdkv validate doc.mdkv
 uv run mdkv list-tracks doc.mdkv
 uv run mdkv add-track doc.mdkv --id notes --type commentary --lang "" --content "Note"
 uv run mdkv rename-track doc.mdkv --old-id notes --new-id commentary
-uv run mdkv update-track doc.mdkv --id commentary --content "Updated note"
+printf 'Updated note\n' > note.md
+uv run mdkv update-track doc.mdkv --id commentary --file note.md
 ```
+
+`add-track` and `update-track` accept inline `--content` or a UTF-8
+`--file`. When both are given the command reads the file. An empty
+`--lang` on `add-track` leaves the language unset.
 
 ## Export and GUI
 
@@ -40,6 +54,10 @@ uv run mdkv export --html doc.mdkv > primary.html
 uv run mdkv gui --path doc.mdkv
 ```
 
+Without a type filter, Markdown export includes every track in document
+order and HTML export includes primary tracks in document order. See
+[search and export](https://github.com/docxology/mdkv/blob/main/docs/manuscript/10_search_export.md) for selection examples.
+
 ## Programmatic Export
 
 ```python
@@ -51,13 +69,13 @@ from mdkv import MDKVDocument, Track, export_to_files, to_markdown, save_mdkv, v
 doc = MDKVDocument(title="Doc", authors=["You"], created=datetime.now(timezone.utc), version="0.1")
 doc.add_track(Track(track_id="primary", track_type="primary", language="en", path="tracks/primary.md", content="# Hello\n"))
 
-# validate, save, export
+# Validation returns warnings and raises ValidationError for document errors.
 validate_document(doc)
 save_mdkv(doc, Path("doc.mdkv"))
 export_to_files(doc, Path("out_tracks"), include_track_types=["primary", "commentary"])
 
-# combined markdown (for pandoc or review)
-combined_md = to_markdown(doc)
+# Combined Markdown with an explicit track-type selection.
+combined_md = to_markdown(doc, include_track_types=["primary"])
 Path("combined.md").write_text(combined_md, encoding="utf-8")
 ```
 
