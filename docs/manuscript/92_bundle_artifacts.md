@@ -2,9 +2,9 @@
 
 This appendix sketches the files created by the builder (`paper/build_paper_bundle.py`) to support reproducible publication and verification.
 
-- `paper/paper.mdkv`: ZIP archive with `manifest.yaml` and `tracks/` (e.g., `tracks/primary.md`, optional `tracks/references.md`).
-- `paper/_bundle/paper.md`: primary-only Markdown with title/author frontmatter; the reference track is not duplicated in the publication stream.
-- `paper/_bundle/paper.html`: HTML of the `primary` track from `to_html()`.
+- `paper/paper.mdkv` is the ZIP archive containing `manifest.yaml` and, for the canonical numbered manuscript, `tracks/primary.md` and `tracks/references.md`. A custom `--markdown` input adds `tracks/references.md` only when the builder finds a case-insensitive `## References` heading line with a nonempty extracted body.
+- `paper/_bundle/paper.md` reads the `primary` track and includes document metadata frontmatter.
+- `paper/_bundle/paper.html` renders the `primary` track through `to_html()`. Both reader exports include the references already present in the primary manuscript body once. The separate references track remains available in the container and the per-track export.
 - `paper/_bundle/tracks/`: individual per‑track Markdown files exported for distribution pipelines.
 - `paper/_bundle/figures/`: copied SVG/PNG figure assets referenced by the manuscript.
 - `paper/_bundle/BUNDLE_INFO.yaml`: source/builder/lock hashes, runtime versions, timestamps, dirty state and optional exact clone identity.
