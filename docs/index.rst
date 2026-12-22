@@ -10,6 +10,7 @@ MDKV Documentation: Concept, Format, Architecture and Operations
    architecture
    format
    cli
+   api/README
    api
    security
    license
