@@ -29,11 +29,21 @@ measured improvement in governance, collaboration, cognition or merge-conflict r
 benefits are design motivations and hypotheses, not experimental findings.
 
 The [verification guide](https://github.com/docxology/mdkv/blob/main/docs/verification.md)
-describes the tracked CI jobs and their runtime requirements. The bundle metadata
+describes the tracked CI jobs and their runtime requirements. For the 0.12.0
+implementation described here, use the [versioned source revision](https://github.com/docxology/mdkv/commit/1dbad9a7997a23a964a6479e9dde9bfec6c1acd1)
+and its [passing CI run](https://github.com/docxology/mdkv/actions/runs/42513537263). That run
+records two successful jobs, `build-test-docs` and
+`minimum-supported-python`. The December 22, 2026 readback of the
+[GitHub releases](https://github.com/docxology/mdkv/releases) and
+[tags](https://github.com/docxology/mdkv/tags) found no v0.12.0 entry.
+The latest listed GitHub release in that readback was
+[v0.10.0](https://github.com/docxology/mdkv/releases/tag/v0.10.0).
+
+The bundle metadata
 in Appendix C records the specific builder revision, inputs, and package versions
 used for a paper build. Statement coverage measures executed statements.
 The repository's [security model](https://github.com/docxology/mdkv/blob/main/docs/security.md#threat-model)
-describes the supported defensive boundaries and their scope.
+describes the supported defensive boundaries. The source, project-maintained regression checks, and bundle records provide evidence within those documented boundaries.
 History helpers are standalone in-memory objects; MDKV does not automatically
 persist edits as revision history. Unknown ZIP members and unknown manifest keys
 are not preserved by model-based save/load roundtrips.
@@ -43,7 +53,7 @@ are not preserved by model-based save/load roundtrips.
 - Manifest and track checksums: producers MAY compute SHA‑256 (or stronger) digests for each file and include them in `metadata` for integrity verification after transport.
 - Container signing: producers MAY sign the `.mdkv` archive (e.g., using minisign or GPG) and distribute the signature alongside the artifact. Consumers SHOULD verify signatures prior to ingest in security‑sensitive contexts.
 - Reproducibility scope: fixed document fields, track order and renderer versions give deterministic text exports. ZIP timestamps and bundle generation timestamps are not byte-reproducible build guarantees; published checksums verify the particular supplied artifacts, not independent rebuild identity.
-- Threat model notes: code tracks are not executed by MDKV. Version 0.12.0 disables raw HTML in its HTML renderers, escapes diff descriptions, sandboxes GUI previews and rejects foreign browser origins/hosts. This is not authentication, an external-resource fetch sandbox, or isolation from another process running as the same user.
+- Threat model notes: code tracks are not executed by MDKV. The browser and container handling boundaries for 0.12.0 are documented in the linked security model.
 
 ## Interoperability and Migration Guidance
 
