@@ -32,9 +32,9 @@ The manifest lists metadata and track descriptors; bodies remain discrete files 
 
 Services operate over `MDKVDocument` instances without owning container I/O:
 
-- Search: stdlib `re` matching with optional `track_type`/`language` filters, supervised deadline enforcement and bounded pages; sync and async APIs share results.
+- Search: `search_document()` and `search_document_async()` use stdlib `re` with optional track-type and language filters. Both allow up to 10,000 returned results and raise `TimeoutError` when the compile and matching budget expires. The async API also accepts an `offset` for pagination.
 - Export: composition of multi‑track Markdown via `to_markdown()`, primary‑track HTML via `to_html()` using [markdown‑it‑py](https://github.com/executablebooks/markdown-it-py), and per‑track files via `export_to_files()`.
-- Native conversion: optional Pandoc PDF/EPUB/DOCX export of the body plus allowlisted frontmatter; informational MDKV comments are not emitted into native output.
+- Native conversion: optional Pandoc PDF/EPUB/DOCX export uses the selected track bodies. With a metadata header enabled, the converter includes core document fields and keeps only `date` and `lang` from the custom metadata map. The assembled input contains no generated track-attribution comments.
 - Comparison and statistics: structured `diff_documents()` results and textual `compute_stats()` counts; neither is an empirical benchmark.
 - Export determinism: order is manifest‑driven; fixed inputs and renderer versions give identical text, while ZIP bytes and generation timestamps may differ.
 
@@ -44,7 +44,18 @@ Thin orchestrators for: init, info, validate, track ops, search, export, metadat
 
 ## GUI (`mdkv.gui`)
 
-The local GUI has a canonical single-track editor and independent preview checkboxes. `POST /api/render/tracks_html` renders subsets; `GET /api/track?track_id=...` reads a literal track identifier and `PUT /api/track` updates an existing track without parsing display comments. `GET /api/render/markdown` remains a combined presentation export. Browser operations serialize pending edits before switches/saves. State is shared across clients; persistence uses the same atomic `save_mdkv` writer as the CLI.
+The local GUI has a canonical single-track editor and independent preview checkboxes.
+`GET /api/track?track_id=...` returns the track's `id`, `type`, `language`,
+`path` and `content`. `PUT /api/track` takes the existing track's `id`
+and changed fields such as `content`. Both return HTTP 404 for an unknown ID.
+`POST /api/render/tracks_html` takes a JSON `track_ids` array and returns
+HTML in document order. An empty array gives an empty preview, and omitting
+the field renders every track. `GET /api/render/markdown` returns the
+combined presentation export in a JSON `markdown` field.
+
+The browser queues pending edits before track or document switches and saves.
+The server shares the loaded document across clients, and its save route uses
+the same storage writer as the CLI.
 
 ## Architecture Map and Source Pointers
 
@@ -52,8 +63,9 @@ The local GUI has a canonical single-track editor and independent preview checkb
 - Core model: [core model](https://github.com/docxology/mdkv/blob/main/mdkv/core/model.py) defines `Track`, `MDKVDocument`, and invariants; re‑exported via [package entry point](https://github.com/docxology/mdkv/blob/main/mdkv/__init__.py).
 - Storage: [container storage implementation](https://github.com/docxology/mdkv/blob/main/mdkv/storage/io.py) implements `save_mdkv` and `load_mdkv` (ZIP + YAML manifest and `tracks/`).
 - Services: export in [export service](https://github.com/docxology/mdkv/blob/main/mdkv/services/export.py) (`to_markdown`, `to_html`, `export_to_files`); search in [search service](https://github.com/docxology/mdkv/blob/main/mdkv/services/search.py). Both are re‑exported at the top‑level package for a stable public API.
+- Native export: [Pandoc input assembly](https://github.com/docxology/mdkv/blob/30f125f1e47f2b35a1da0da902e4528a232a2fdb/mdkv/services/pandoc_export.py) defines the track and metadata selection.
 - CLI: [CLI implementation](https://github.com/docxology/mdkv/blob/main/mdkv/cli/main.py) surfaces subcommands (init, info, validate, track ops, search, export, gui).
-- GUI backend: [GUI server](https://github.com/docxology/mdkv/blob/main/mdkv/gui/server.py) provides `POST /api/render/tracks_html` for subset rendering; static assets under [GUI assets](https://github.com/docxology/mdkv/tree/main/mdkv/gui/static).
+- GUI backend: [GUI server](https://github.com/docxology/mdkv/blob/main/mdkv/gui/server.py) provides `POST /api/render/tracks_html` for subset rendering; the operation queue and preview selection are implemented by [the browser script](https://github.com/docxology/mdkv/blob/30f125f1e47f2b35a1da0da902e4528a232a2fdb/mdkv/gui/static/main.js).
 
 Data flow summary (see also the repository `README.md` and docs pages):
 
