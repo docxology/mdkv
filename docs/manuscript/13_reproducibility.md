@@ -43,7 +43,11 @@ The bundle metadata
 in Appendix C records the specific builder revision, inputs, and package versions
 used for a paper build. Statement coverage measures executed statements.
 The repository's [security model](https://github.com/docxology/mdkv/blob/main/docs/security.md#threat-model)
-describes the supported defensive boundaries. The source, project-maintained regression checks, and bundle records provide evidence within those documented boundaries.
+describes the supported defensive boundaries. Its [implementation and verification evidence](https://github.com/docxology/mdkv/blob/main/docs/security.md#implementation-and-verification-evidence)
+links the storage, search, export and GUI code with examples of project regression
+checks. The linked CI receipt records the project's checks for the separately
+identified 0.12.0 source revision. The paper bundle records the inputs to a separate
+publication build.
 History helpers are standalone in-memory objects; MDKV does not automatically
 persist edits as revision history. Unknown ZIP members and unknown manifest keys
 are not preserved by model-based save/load roundtrips.
