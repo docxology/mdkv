@@ -1,3 +1,9 @@
 # Conclusion: A Small Format with Explicit Boundaries
 
-MDKV introduces a practical, minimal, and extensible approach to multitrack textual documents. By embracing simple, durable primitives (Markdown, YAML, ZIP) and separating core modeling from storage and services, MDKV enables multilingual and multi‑audience authoring without branching, improves governance through explicit layer semantics, and supports reproducible publishing. As the ecosystem evolves, MDKV can integrate stronger validation profiles and richer exporters while preserving its core promise: a small, inspectable container for structured documents that travels well and ages gracefully.
+MDKV groups translations, commentary, and other Markdown tracks in one
+inspectable ZIP container with a YAML index. The reference implementation
+loads and validates the container and produces reader views. Fixed document
+fields, track order, and renderer versions support deterministic text exports.
+The synthetic examples demonstrate these workflows. The expected benefits for
+collaboration and review are hypotheses for future evaluation. Future work
+includes document-wide validation profiles and additional exporters.
