@@ -107,3 +107,20 @@ are trusted caller capabilities and may override restrictions. Pandoc's sandbox
 does **not** isolate PDF engines: convert only trusted documents to PDF. External
 Pandoc/TeX installations and OS policies remain outside MDKV's security boundary.
 See the [Pandoc security guide](https://pandoc.org/MANUAL.html#security).
+
+(defensive-verification-evidence)=
+## Implementation and verification evidence
+
+| Documented behavior | Implementation | Examples of project verification |
+|---|---|---|
+| Container limits and saves | [Archive reader and writer](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/storage/io.py) declares the archive and YAML budgets. The writer uses a same-directory temporary for replacement. | [ZIP round-trip test](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/tests/test_io.py) exercises successful write and load. |
+| Track search | [Search service](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/services/search.py) owns worker supervision, deadlines and the returned match fields. | [Search test](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/tests/test_search.py) checks ordinary matches across tracks. |
+| Exports | [Text and file exports](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/services/export.py) assemble the selected tracks. [Native Pandoc export](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/services/pandoc_export.py) applies its own input and metadata rules. | [Markdown and HTML tests](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/tests/test_export.py) and [per-track file export test](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/tests/test_export_files.py) check the corresponding output formats. |
+| Local GUI | The [CLI launcher](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/cli/main.py#L432-L443) and [Python launcher](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/run_gui.py) select the local bind address. The [server](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/gui/server.py) owns the shared document. The [browser script](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/mdkv/gui/static/main.js) queues editor operations. | [GUI API tests](https://github.com/docxology/mdkv/blob/7cd85055a464e4f1966526b77f37c4d3f8a85d51/tests/test_gui_api.py) use an in-process client to exercise the request and response contract. |
+
+The [verification guide](verification.md) lists the project checks. The
+[versioned 0.12.0 source](https://github.com/docxology/mdkv/commit/1dbad9a7997a23a964a6479e9dde9bfec6c1acd1) has a
+[passing CI record](https://github.com/docxology/mdkv/actions/runs/42513537263) for the build, test and documentation job and the
+minimum-supported-Python job. Source inspection and these regression checks
+evidence the documented implementation and workflows. The CI record reports
+the project’s own checks.
