@@ -1,5 +1,5 @@
 # Graphical Abstract: One Canonical Source, Accountable Views
 
-![One Markdown source is packaged into a ZIP/YAML MDKV container with parallel primary, translation, commentary, code, reference, media_ref and revision tracks; deterministic exports compose reader, reviewer and archive views, while bounds cover the reader, search, writes, GUI and optional converters.](figures/mdkv-graphical-abstract.png){#fig:mdkv-graphical-abstract width=92%}
+![A three-step diagram shows a primary Markdown document, a ZIP/YAML MDKV container with seven parallel track types, and reader, reviewer, and archive views that select different tracks. A footer lists the reader, search, write, local GUI, and optional Pandoc components.](figures/mdkv-graphical-abstract.png){#fig:mdkv-graphical-abstract width=92%}
 
-The workflow illustrates how MDKV composes document views for different audiences.
+The track choices illustrate a reader view with primary text and references, a reviewer view with added commentary, and an archive with all tracks. Fixed document inputs and renderer versions support stable text exports. ZIP timestamps can vary between builds.
