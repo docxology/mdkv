@@ -1,5 +1,10 @@
 # Usage: Installation, CLI, Python API and GUI
 
+See the [CLI reference](cli.md), [Python API guide](api/README.md),
+[verification guide](verification.md), and [publication guide](publication.md)
+for the corresponding command, API, and build references. The
+[local GUI and file access guide](security.md) describes where to run the editor.
+
 ## Install and run with uv
 
 ```bash
@@ -28,6 +33,10 @@ uv run mdkv import README.md --out imported.mdkv --title "Imported" --author "Yo
 
 ## CLI utilities
 
+Use a disposable copy when trying commands that modify a document. The two
+`add-track` examples use distinct IDs. Create the referenced Markdown files
+before running the file-based examples.
+
 ```bash
 # list tracks as JSON
 uv run mdkv list-tracks doc.mdkv
@@ -36,7 +45,7 @@ uv run mdkv list-tracks doc.mdkv
 uv run mdkv add-track doc.mdkv --id notes --type commentary --lang "" --content "Note"
 
 # add a track from a file
-uv run mdkv add-track doc.mdkv --id notes --type commentary --file notes.md
+uv run mdkv add-track doc.mdkv --id file-notes --type commentary --file notes.md
 
 # remove a track
 uv run mdkv remove-track doc.mdkv --id notes
@@ -67,14 +76,24 @@ uv run mdkv search doc.mdkv --pattern "hello" -i
 uv run mdkv validate doc.mdkv --json
 
 # metadata operations
-uv run mdkv set-meta doc.mdkv author "Another"
-uv run mdkv get-meta doc.mdkv author
+uv run mdkv set-meta doc.mdkv editor "Another"
+uv run mdkv get-meta doc.mdkv editor
 
 # show license information
 uv run mdkv license
 ```
 
-## Python API (public surface)
+After a successful load, `validate --json` writes `{"ok":true,"issues":[...]}`
+and exits 0 when validation succeeds, including when it returns warnings.
+Each issue has `level`, `message`, and `track_id`. A validation failure
+writes `{"ok":false,"error":"..."}` and exits 1. Archive-load failures are
+reported by the CLI's load-error handler before validation starts.
+
+## Python API examples
+
+These examples cover common operations. Use the [Python API guide](api/README.md)
+and [API reference](api.rst) for more of the package surface, including
+track-type registration, history, converters, storage, and search.
 
 ```python
 from datetime import datetime, timezone
@@ -93,7 +112,7 @@ doc.list_languages()  # ["en"]
 
 save_mdkv(doc, "doc.mdkv")
 loaded = load_mdkv("doc.mdkv")
-validate_document(loaded)
+warnings = validate_document(loaded)
 
 # access the track
 track = loaded.get_track("primary")
@@ -124,6 +143,12 @@ print(json.dumps(data, indent=2))
 restored = MDKVDocument.from_dict(data)
 assert restored.title == doc.title
 ```
+
+`get_track(id)` returns the track or `None`. `remove_track(id)` returns the
+removed track and raises `KeyError` for a missing ID. `list_languages()`
+returns the sorted distinct nonempty languages and `track_ids` follows
+document order. The validation functions return warnings on success and
+raise `ValidationError` for structural validation failures.
 
 ### Diff and stats
 
@@ -156,21 +181,28 @@ issues = validate_track(test_track)
 for issue in issues:
     print(f"{issue.level}: {issue.message}")
 
-# Move a track to a new position
-doc_a.move_track("notes", "primary")  # Move 'notes' after 'primary'
-doc_a.move_track("notes", None)  # Move 'notes' to first position
+# With both IDs present in this example document, move an existing track.
+if {"notes", "primary"} <= set(doc_a.track_ids):
+    doc_a.move_track("notes", "primary")  # Immediately after primary
+    doc_a.move_track("notes", None)  # First position
 ```
 
 ### From YAML definitions
 
-The `library/definitions/` directory contains YAML examples you can convert to `.mdkv` using the included helper:
+From the source checkout, build YAML definitions into a separate directory.
+The builder returns the generated paths in definition-filename order.
 
 ```python
 from pathlib import Path
 from mdkv.library import build_all_examples
 
-build_all_examples(Path('library/definitions'), Path('library/_built'))
+built = build_all_examples(Path("library/definitions"), Path("example_output"))
 ```
+
+In an installed build, `mdkv.library.example_definitions_dir()` returns a
+readable resource directory. `load_example_document("example.yaml")` takes
+the filename of an existing definition and returns a fresh editable
+document in memory. Save it explicitly to create a local container.
 
 ## Logging & workflows
 
@@ -204,17 +236,56 @@ isolated document's default black text remains readable.
 
 ### GUI REST API
 
-The GUI server exposes additional endpoints beyond the CRUD operations:
+Use these routes against the local GUI. JSON requests use
+`Content-Type: application/json`. Most routes require an open document and
+return HTTP 400 when no document is open. Status and library listing work
+before opening a document. For ordinary creation, use simple IDs such as
+`notes` or `draft_2`; new tracks derive `tracks/<id>.md` from the ID and
+must satisfy the [container's track path rules](format.md). Existing-track
+lookups use the literal stored ID, including dots, slashes, or Unicode;
+URL-encode it in a query parameter. Existing track edits keep the stored
+path. An unknown track returns HTTP 404 on lookup, update, delete, or
+single-track validation.
 
-- `GET /api/search?pattern=...&types=...&languages=...&case_insensitive=true` — search tracks
-- `GET /api/stats` — document statistics
-- `POST /api/diff` with `{"path": "other.mdkv"}` — diff against another document
-- `POST /api/validate` — returns warnings alongside errors
-- `POST /api/document` — update title, authors, version, and metadata
-- `POST /api/track` — create or update a track (validates track_type)
-- `GET /api/track?track_id=...` / `DELETE /api/track?track_id=...` — literal identifier, including dot/slash/Unicode IDs
-- `PUT /api/track` with `{"id":"...","content":"..."}` — update an existing canonical track; body text never creates tracks
-- `GET /api/library` — read-only canonical examples (`library:<name>` handles)
-- `POST /api/save` — save to the current local path, or explicit `{"path":"new.mdkv"}` for Save As
+| Method and path | Request and response |
+| --- | --- |
+| `GET /api/status` | Returns `loaded`, the current `path` or `null`, and the track IDs. |
+| `GET /api/library` | Returns `files` with canonical YAML filenames and `library:<name>` IDs and paths. Listing generates no files. |
+| `POST /api/open` | Send `{"path":"doc.mdkv"}` or a library handle as `path`. Returns `ok`, `title`, and track IDs. Missing files or library entries return HTTP 404. |
+| `POST /api/save` | Omit the body to save to the current path, or send `{"path":"copy.mdkv"}` for Save As. Returns `{"ok":true}` and uses the saved path for later saves. With no current path, an omitted destination returns HTTP 400. |
+| `GET /api/document` | Returns title, authors, version, creation time, and tracks with content. |
+| `GET /api/document/json` | Returns the document's `to_dict()` representation, including metadata. |
+| `POST /api/document` | Send any of `title`, `authors`, `version`, or `metadata`. An included metadata map replaces the previous map. Returns `{"ok":true}`. |
+| `GET /api/tracks` | Returns ordered track rows with `id`, `type`, `language`, and `path`. |
+| `GET /api/track` | Pass the `track_id` query parameter. Returns one track row with `content`. |
+| `POST /api/track` | Send `id` with optional `type`, `language`, and `content`. Creates or updates a track. New tracks default to type `commentary`, null language, and empty content. Returns `{"ok":true}`. |
+| `PUT /api/track` | Send `id` and the fields to update, for example `{"id":"notes","content":"Updated"}`. Updates only an existing track. Omitted fields keep their current values. Returns `{"ok":true}`. |
+| `DELETE /api/track` | Pass the `track_id` query parameter. Removes that track and returns `{"ok":true}`. |
+| `POST /api/move-track` | Send `track_id` and `after_id`; omit `after_id` or set it to `null` to move first. Returns `ok` and reordered `track_ids`. Missing track IDs return HTTP 404. |
+| `POST /api/import` | Send a local Markdown `path` and a new `id`, optionally `type` and `language`. Reads UTF-8 and returns `ok` and `track_id`. A duplicate ID returns HTTP 400; a missing source file returns HTTP 404. |
+| `POST /api/validate` | Validates the open document. See the response contract below. |
+| `GET /api/validate-track` | Pass `track_id` to validate one track. Uses the same response contract. |
+| `GET /api/render/html` | Returns HTML for primary tracks only. |
+| `GET /api/render/markdown` | Returns a JSON object with `markdown`. |
+| `GET /api/render/track_html` | Pass `track_id`. Returns HTML for one track, or HTTP 404 if absent. |
+| `GET /api/render/all_html` | Returns HTML for all tracks in document order. |
+| `POST /api/render/tracks_html` | Send `{"track_ids":["primary","notes"]}` to render matching tracks in document order. An empty list renders no tracks; omitting `track_ids` or passing `null` renders all. A value other than a list of strings or null returns HTTP 422. |
+| `GET /api/search` | Pass `pattern` as a regular expression, with optional comma-separated `types` or `languages`, `case_insensitive` (default false), and `limit` (default 0, no caller-selected limit). The service ceiling is 10,000 matches. Returns `matches` with track ID, type, language, match offsets, and extract. Invalid or over-limit searches return HTTP 400, and deadline expiry returns HTTP 408. |
+| `GET /api/stats` | Returns the document statistics mapping. |
+| `POST /api/diff` | Send `{"path":"other.mdkv"}`. Returns the document difference mapping. |
+| `GET /api/diff/view` | Pass the `other_path` query parameter. Returns an HTML comparison table. |
+
+Validation returns HTTP 200 with `{"ok":true,"warnings":[...]}` on
+success. Each warning has `level`, `message`, and `track_id`. A structural
+validation failure also returns HTTP 200, with
+`{"ok":false,"error":"..."}` and no warnings field. Inspect `ok` before
+reading the result. The separate missing-document and missing-track HTTP
+statuses still apply. Track create and update routes check request fields
+and reject unsupported types with HTTP 400. Run the validation route
+when you need full document or track validation.
+
+Opening a library handle loads an editable document in memory with no
+current path. Save As creates a local file. Normal editor changes and saves
+leave the installed YAML definition intact.
 
 To record a short demo (optional): see `examples/record_gui_demo.py`. If you have `ffmpeg` and ImageMagick, you can convert the recorded `.webm` to `.gif` for embedding.
