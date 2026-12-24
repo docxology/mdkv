@@ -297,9 +297,11 @@ def main() -> int:
     figure_source = manuscript / "figures"
     if not figure_source.is_dir():
         figure_source = Path(__file__).with_name("figures")
+    figure_suffixes = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
     figure_files = sorted(
         path.relative_to(figure_source)
-        for path in figure_source.rglob("*") if path.is_file()
+        for path in figure_source.rglob("*")
+        if path.is_file() and path.suffix.lower() in figure_suffixes
     ) if figure_source.is_dir() else []
     stale_figures = {
         path.relative_to(bundle_dir / "figures")
