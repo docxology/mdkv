@@ -90,7 +90,16 @@ def test_default_builder_uses_canonical_numbered_manuscript(tmp_path: Path):
     assert info["cloned_commit"] is None
 
     checksums = yaml.safe_load((bundle / "CHECKSUMS.yaml").read_text(encoding="utf-8"))
-    assert len(checksums) == 8
+    assert set(checksums) == {
+        "paper.mdkv",
+        "bundle/paper.md",
+        "bundle/paper.html",
+        "bundle/BUNDLE_INFO.yaml",
+        "bundle/tracks/primary.md",
+        "bundle/tracks/references.md",
+        "bundle/figures/mdkv-graphical-abstract.png",
+        "bundle/figures/mdkv-graphical-abstract.svg",
+    }
     assert all(
         hashlib.sha256((tmp_path / path).read_bytes()).hexdigest() == digest
         for path, digest in checksums.items()

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Paper-bundle figure staging now copies only image assets, so `docs/manuscript/figures/AGENTS.md` and `README.md` are no longer published or checksummed; Sphinx excludes nested `AGENTS.md` guidance pages while keeping `api/README.html`.
+
 ## [0.12.0] - 2026-11-08
 
 ### Added
