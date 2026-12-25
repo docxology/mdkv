@@ -22,3 +22,6 @@ updates:
       # this project supports Python 3.11 and 3.12; a universal bump of
       # docutils cannot resolve on the older splits.
       - dependency-name: docutils
+      # Sphinx 9.2+ requires Python 3.13+, while this project supports 3.11.
+      # The pyproject requirement is split by Python version instead.
+      - dependency-name: sphinx
