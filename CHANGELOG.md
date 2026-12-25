@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Repository security policy (`SECURITY.md`) with private vulnerability reporting instructions.
+
 ### Fixed
+- `mdkv init` reports save I/O failures as a clean `ERROR:` message instead of a traceback.
+- Default tests no longer assert absolute wall-clock thresholds; functional benchmark checks remain.
+- Dependabot uv updates resolve across the supported Python 3.11/3.15 splits; docutils is constrained below 0.23 on Python <3.13.
+- The CI workflow is enabled again so the documented build, test and docs gates run on pull requests.
 - Paper-bundle figure staging now copies only image assets, so `docs/manuscript/figures/AGENTS.md` and `README.md` are no longer published or checksummed; Sphinx excludes nested `AGENTS.md` guidance pages while keeping `api/README.html`.
 
 ## [0.12.0] - 2026-11-08

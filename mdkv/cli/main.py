@@ -44,6 +44,7 @@ def main() -> None:
 @click.option("--title", required=True)
 @click.option("--author", multiple=True, required=True)
 @click.option("--out", type=click.Path(dir_okay=False, path_type=Path), required=True)
+@_handle_load_errors
 def init(title: str, author: list[str], out: Path) -> None:
     doc = MDKVDocument(title=title, authors=list(author), created=datetime.now(UTC))
     doc.add_track(Track("primary", "primary", "en", "tracks/primary.md", "# New Document\n\nStart here."))

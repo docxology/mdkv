@@ -37,7 +37,11 @@ mdkv = "mdkv.cli:main"
 
 [tool.uv]
 # Use the published wheel for the Python 3.15 contributor environment.
-constraint-dependencies = ["pyyaml>=6.0.4; python_version >= '3.15'"]
+# Sphinx releases that accept docutils>=0.23 require Python 3.13 or newer.
+constraint-dependencies = [
+  "pyyaml>=6.0.4; python_version >= '3.15'",
+  "docutils<0.23; python_version < '3.13'",
+]
 
 [tool.setuptools]
 include-package-data = false

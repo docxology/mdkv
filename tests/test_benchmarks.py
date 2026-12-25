@@ -1,9 +1,8 @@
-"""Performance benchmarks for MDKV operations.
+"""Functional checks for save/load/search/export on synthetic documents.
 
-Tests save/load/search/export on synthetic documents of varying sizes.
-Does not require pytest-benchmark — uses simple time assertions.
+Timing is intentionally not asserted here: absolute wall-clock thresholds are
+not correctness guarantees and make the default suite sensitive to runner load.
 """
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -35,45 +34,33 @@ def _make_doc(num_tracks: int, content_size: int = 500) -> MDKVDocument:
 
 
 class TestBenchmarkSaveLoad:
-    """Benchmark save and load operations."""
+    """Exercise save and load operations on larger documents."""
 
     def test_save_small_doc(self, tmp_path: Path):
         doc = _make_doc(5)
         path = tmp_path / "small.mdkv"
-        start = time.perf_counter()
         save_mdkv(doc, path)
-        elapsed = time.perf_counter() - start
         assert path.exists()
-        assert elapsed < 2.0  # should be well under 2 seconds
 
     def test_save_medium_doc(self, tmp_path: Path):
         doc = _make_doc(50, content_size=2000)
         path = tmp_path / "medium.mdkv"
-        start = time.perf_counter()
         save_mdkv(doc, path)
-        elapsed = time.perf_counter() - start
         assert path.exists()
-        assert elapsed < 5.0
 
     def test_load_small_doc(self, tmp_path: Path):
         doc = _make_doc(5)
         path = tmp_path / "small.mdkv"
         save_mdkv(doc, path)
-        start = time.perf_counter()
         loaded = load_mdkv(path)
-        elapsed = time.perf_counter() - start
         assert len(loaded.tracks) == 5
-        assert elapsed < 2.0
 
     def test_load_medium_doc(self, tmp_path: Path):
         doc = _make_doc(50, content_size=2000)
         path = tmp_path / "medium.mdkv"
         save_mdkv(doc, path)
-        start = time.perf_counter()
         loaded = load_mdkv(path)
-        elapsed = time.perf_counter() - start
         assert len(loaded.tracks) == 50
-        assert elapsed < 5.0
 
     def test_roundtrip_integrity(self, tmp_path: Path):
         """Verify that save+load preserves all track content."""
@@ -86,65 +73,47 @@ class TestBenchmarkSaveLoad:
 
 
 class TestBenchmarkSearch:
-    """Benchmark search operations."""
+    """Exercise search operations on larger documents."""
 
     def test_search_small_doc(self, tmp_path: Path):
         doc = _make_doc(5)
         path = tmp_path / "small.mdkv"
         save_mdkv(doc, path)
         loaded = load_mdkv(path)
-        start = time.perf_counter()
         matches = search_document(loaded, pattern="x")
-        elapsed = time.perf_counter() - start
         assert len(matches) > 0
-        assert elapsed < 1.0
 
     def test_search_medium_doc(self, tmp_path: Path):
         doc = _make_doc(50, content_size=2000)
         path = tmp_path / "medium.mdkv"
         save_mdkv(doc, path)
         loaded = load_mdkv(path)
-        start = time.perf_counter()
         matches = search_document(loaded, pattern="y", limit=10)
-        elapsed = time.perf_counter() - start
         assert len(matches) <= 10
-        assert elapsed < 1.0
 
     def test_search_no_matches(self, tmp_path: Path):
         doc = _make_doc(5)
         path = tmp_path / "small.mdkv"
         save_mdkv(doc, path)
         loaded = load_mdkv(path)
-        start = time.perf_counter()
         matches = search_document(loaded, pattern="zzzznotfound")
-        elapsed = time.perf_counter() - start
         assert len(matches) == 0
-        assert elapsed < 1.0
 
 
 class TestBenchmarkExport:
-    """Benchmark export operations."""
+    """Exercise export and statistics operations on larger documents."""
 
     def test_export_markdown_small(self, tmp_path: Path):
         doc = _make_doc(5)
-        start = time.perf_counter()
         md = to_markdown(doc)
-        elapsed = time.perf_counter() - start
         assert len(md) > 0
-        assert elapsed < 1.0
 
     def test_export_markdown_medium(self, tmp_path: Path):
         doc = _make_doc(50, content_size=2000)
-        start = time.perf_counter()
         md = to_markdown(doc)
-        elapsed = time.perf_counter() - start
         assert len(md) > 0
-        assert elapsed < 2.0
 
     def test_stats_small(self, tmp_path: Path):
         doc = _make_doc(5)
-        start = time.perf_counter()
         stats = compute_stats(doc)
-        elapsed = time.perf_counter() - start
         assert stats.track_count == 5
-        assert elapsed < 1.0

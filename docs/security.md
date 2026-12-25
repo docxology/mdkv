@@ -1,5 +1,11 @@
 # Security Model: Supplier Input, Browser Origin and Native Conversion
 
+## Reporting a vulnerability
+
+Report vulnerabilities privately following the repository
+[security policy](https://github.com/docxology/mdkv/blob/main/SECURITY.md).
+Do not open a public issue containing exploit details.
+
 ## Threat model
 
 MDKV accepts supplier-controlled ZIP/YAML, Markdown and metadata. The local GUI
