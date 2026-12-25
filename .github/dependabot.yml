@@ -9,3 +9,16 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+  - package-ecosystem: uv
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      uv:
+        patterns: ["*"]
+    ignore:
+      # Sphinx releases that allow docutils>=0.23 require Python 3.13+, while
+      # this project supports Python 3.11 and 3.12; a universal bump of
+      # docutils cannot resolve on the older splits.
+      - dependency-name: docutils

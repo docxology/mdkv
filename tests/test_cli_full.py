@@ -32,5 +32,22 @@ def test_cli_init_export_html_and_validate_error(tmp_path: Path):
     assert r3.exit_code != 0
 
 
+def test_cli_init_unwritable_destination_reports_clean_error(tmp_path: Path):
+    blocker = tmp_path / "not-a-directory"
+    blocker.write_text("file", encoding="utf-8")
+    destination = blocker / "newdoc.mdkv"
 
+    result = CliRunner().invoke(main, [
+        "init",
+        "--title",
+        "X",
+        "--author",
+        "Y",
+        "--out",
+        str(destination),
+    ])
 
+    assert result.exit_code == 1
+    assert "ERROR:" in result.stderr
+    assert "Traceback" not in result.output
+    assert not destination.exists()

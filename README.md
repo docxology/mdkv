@@ -15,6 +15,7 @@ different views for different audiences.
 - [Documentation index](docs/README.md)
 - [CLI and Python usage](docs/usage.md)
 - [Container format](docs/format.md) and [security boundaries](docs/security.md)
+- [Security policy and private vulnerability reporting](SECURITY.md)
 - [Manuscript](docs/manuscript/README.md) and [publication build](docs/publication.md)
 
 ## Quickstart

@@ -2,6 +2,11 @@
 
 Contributions are welcome! Please follow these guidelines.
 
+## Security
+
+Do not open public issues for security vulnerabilities. Follow the
+[security policy](SECURITY.md) to report them privately.
+
 ## Development setup
 
 ```bash
