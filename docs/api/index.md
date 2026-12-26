@@ -10,4 +10,4 @@ MDKV exposes a Python library, a command-line interface, and a loopback FastAPI 
 | GUI | `mdkv/gui/` | Loopback-only FastAPI GUI. |
 | Example definitions | `library/definitions/*.yaml` | Seven bundled track-type example definitions. |
 
-See the [CLI reference](../cli.md), [usage guide](../usage.md), and [public API manuscript section](../manuscript/06_public_api.md) for signatures and examples.
+See the [CLI reference](../cli.md), [usage guide](../usage.md), and the public API manuscript section (`manuscript/06_public_api.md`) for signatures and examples.
