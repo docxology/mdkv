@@ -1,36 +1,29 @@
 paper:
-  title: "MDKV: A Multitrack Markdown Container for Structured, Portable Documents"
-  version: "0.12.0"
-  date: "2025-08-10"
-
+  title: 'MDKV: A Multitrack Markdown Container for Structured, Portable Documents'
+  version: 0.12.0
+  date: '2025-08-10'
 authors:
-  - name: "Daniel Ari Friedman"
-    orcid: "0000-0001-6232-9096"
-    email: "daniel@activeinference.institute"
-    affiliation: "Active Inference Institute"
-    corresponding: true
-
+- name: Daniel Ari Friedman
+  orcid: 0000-0001-6232-9096
+  email: daniel@activeinference.institute
+  affiliation: Active Inference Institute
+  corresponding: true
 publication:
-  doi: "10.5281/zenodo.16790555"
-  year: "2025"
-  github_repository: "docxology/mdkv"
-  repository_url: "https://github.com/docxology/mdkv"
-
+  doi: 10.5281/zenodo.16790555
+  year: '2025'
+  github_repository: docxology/mdkv
+  repository_url: https://github.com/docxology/mdkv
 metadata:
-  license: "Apache-2.0"
-  language: "en"
-
+  license: Apache-2.0
+  language: en
 keywords:
-  - Markdown
-  - document containers
-  - reproducible publishing
-
+- Markdown
+- document containers
+- reproducible publishing
 manuscript_dir: docs/manuscript
-
 project_config:
   mdkv:
-    created: "2025-08-10T00:00:00Z"
-
+    created: '2025-08-10T00:00:00Z'
 render:
   formats:
     pdf: true
@@ -38,3 +31,25 @@ render:
     slides: false
     docx: false
     epub: false
+files:
+- 00_abstract.md
+- 01_graphical_abstract.md
+- 02_introduction.md
+- 03_background.md
+- 04_format.md
+- 05_architecture.md
+- 06_public_api.md
+- 07_usage.md
+- 08_data_model.md
+- 09_validation.md
+- 10_search_export.md
+- 11_implementation.md
+- 12_use_cases.md
+- 13_reproducibility.md
+- 14_related_work.md
+- 15_future_work.md
+- 16_conclusion.md
+- 90_glossary.md
+- 91_tooling.md
+- 92_bundle_artifacts.md
+- 99_references.md
