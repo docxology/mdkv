@@ -1,17 +1,17 @@
-generated_at: '2026-11-08T19:06:41.836104+00:00'
-source_markdown: mdkv_paper.md
-source_sha256: dfbf787bd3115a2848dd8fdca39982de119c4248419ad33f5f3b0eefbe33899f
-builder_sha256: 2aabce11f6362c78d3eddd3c24dd962fb76ad7597733b6a1c5545b59d32a07ef
+generated_at: '2026-12-26T05:50:40.869781+00:00'
+source_markdown: docs/manuscript/
+source_sha256: 0e44c2ffbb44f8a63230913cebe361178fc75a463fe1582db523155f3c34d0f4
+builder_sha256: 6a69826b89c9651ffb4e9dbf5cb96d4f006813c8b01fcbcd0dd2a97b08527762
 output_mdkv: paper.mdkv
 repo_url: https://github.com/docxology/mdkv
 cloned_commit: null
-builder_commit: 9391f30b42f685c890238b1eadc2b6c882a43a27
+builder_commit: 1ff53ac17aeab410124c21e631a03e5b4e892c24
 checksum_root: parent of bundle directory
-builder_dirty: true
+builder_dirty: false
 python: 3.15.2
 mdkv_version: 0.12.0
-markdown_it_version: 4.2.0
-pyyaml_version: 6.0.3
-uv_lock_sha256: cbbd22c7794b9bd4b11b8392ff50a7e8ccbd5c69f2d75aac955ec901ab38212f
+markdown_it_version: 4.4.0
+pyyaml_version: 6.0.5
+uv_lock_sha256: ca87da83728ed7e12c4b8d5a0b2f5225e0cefe2f968583555f578af7825fecce
 reproducibility: text composition for fixed inputs/runtime; ZIP and generation timestamps
   vary
