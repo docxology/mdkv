@@ -37,3 +37,7 @@ and the loopback GUI.
 Use the [verification guide](docs/verification.md) to run tests and build the
 Sphinx site. See the [contribution guide](CONTRIBUTING.md),
 [release history](CHANGELOG.md), and [backlog](docs/TODO.md).
+
+## Citation and license
+
+Cite this software using [CITATION.cff](CITATION.cff). It is released under the [Apache-2.0 License](LICENSE); see the [verification guide](docs/verification.md) for test commands.

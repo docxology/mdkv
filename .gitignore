@@ -12,3 +12,4 @@ docs/_build/
 /build/
 /.ruff_cache/
 /.mypy_cache/
+output/manuscript/
