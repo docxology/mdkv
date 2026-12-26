@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -15,7 +15,7 @@ from mdkv.storage import load_mdkv, save_mdkv
 @pytest.fixture
 def gui(tmp_path: Path):
     previous_doc, previous_path = state.doc, state.path
-    doc = MDKVDocument("Trust boundary", ["A"], datetime(2025, 1, 1, tzinfo=timezone.utc))
+    doc = MDKVDocument("Trust boundary", ["A"], datetime(2025, 1, 1, tzinfo=UTC))
     doc.add_track(Track("primary", "primary", "en", "tracks/primary.md", "# Original\n"))
     doc.add_track(Track("notes", "commentary", None, "tracks/notes.md", "Notes\n"))
     state.doc, state.path = doc, tmp_path / "document.mdkv"

@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 
 from mdkv.demo import build_multitrack_demo_document
 from mdkv.gui.server import create_app, state
-from mdkv.storage import save_mdkv
 
 
 def test_gui_favicon_missing(tmp_path: Path):

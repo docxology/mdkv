@@ -15,7 +15,6 @@ import mdkv.library as library
 from mdkv.core.model import Track
 from mdkv.storage import load_mdkv, save_mdkv
 
-
 EXAMPLE_NAMES = {
     "active_inference.yaml",
     "bilingual_es.yaml",
@@ -53,7 +52,9 @@ def test_definition_fields_survive_container_roundtrip(tmp_path: Path, created: 
     assert restored.tracks["primary"].content == "# Example\n"
     document.metadata["license"] = "changed"
     document.authors.append("Another author")
-    assert definition["metadata"]["license"] == "CC0"
+    metadata = definition["metadata"]
+    assert isinstance(metadata, dict)
+    assert metadata["license"] == "CC0"
     assert definition["authors"] == ["Example author"]
 
 

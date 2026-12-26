@@ -19,7 +19,6 @@ from mdkv.storage.io import (
     save_mdkv_incremental,
 )
 
-
 MANIFEST = (
     "title: Boundaries\n"
     "created: 2025-01-01T00:00:00\n"

@@ -25,7 +25,7 @@ def _document() -> MDKVDocument:
     return doc
 
 
-def _manifest() -> dict:
+def _manifest() -> dict[str, object]:
     return {
         "title": "Integrity",
         "authors": ["Author"],

@@ -2,8 +2,9 @@ from datetime import datetime
 
 import pytest
 
+from mdkv.core.errors import ValidationError
 from mdkv.core.model import MDKVDocument
-from mdkv.core.validate import ValidationError, validate_document
+from mdkv.core.validate import validate_document
 
 
 def test_validate_errors():

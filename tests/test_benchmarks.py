@@ -69,7 +69,11 @@ class TestBenchmarkSaveLoad:
         save_mdkv(doc, path)
         loaded = load_mdkv(path)
         for tid in doc.track_ids:
-            assert loaded.get_track(tid).content == doc.get_track(tid).content
+            loaded_track = loaded.get_track(tid)
+            original_track = doc.get_track(tid)
+            assert loaded_track is not None
+            assert original_track is not None
+            assert loaded_track.content == original_track.content
 
 
 class TestBenchmarkSearch:
