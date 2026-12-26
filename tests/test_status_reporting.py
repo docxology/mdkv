@@ -1,12 +1,11 @@
 """Exercise status reporting through the real interpreter and pytest process."""
 import datetime as dt
-from pathlib import Path
 import subprocess
 import sys
 import tomllib
+from pathlib import Path
 
 import pytest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 

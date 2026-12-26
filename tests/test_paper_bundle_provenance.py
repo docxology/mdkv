@@ -1,10 +1,10 @@
 """Bundle provenance records source custody, not its own generated outputs."""
 import hashlib
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 import yaml
@@ -60,6 +60,9 @@ def test_bundle_records_pre_generation_source_custody(tmp_path: Path, custody: s
     assert info["builder_commit"] == (None if custody == "unavailable" else commit)
     assert info["source_sha256"] == hashlib.sha256(manuscript.read_bytes()).hexdigest()
     assert (paper / "_bundle/figures/graphic.png").read_bytes() == b"synthetic-figure"
+    track_text = (paper / "_bundle/tracks/primary.md").read_text(encoding="utf-8")
+    assert "](../figures/graphic.png)" in track_text
+    assert (paper / "_bundle/tracks" / "../figures/graphic.png").resolve().is_file()
     checksums = yaml.safe_load((paper / "_bundle/CHECKSUMS.yaml").read_text(encoding="utf-8"))
     assert checksums["_bundle/figures/graphic.png"] == hashlib.sha256(b"synthetic-figure").hexdigest()
     assert git("status", "--porcelain") != ""  # Generated outputs exist only after the observation.

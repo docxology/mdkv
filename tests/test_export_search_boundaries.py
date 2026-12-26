@@ -9,8 +9,14 @@ import yaml
 from click.testing import CliRunner
 
 from mdkv import (
-    MDKVDocument, Track, export_to_files, save_mdkv, search_document,
-    search_document_async, to_html, to_markdown,
+    MDKVDocument,
+    Track,
+    export_to_files,
+    save_mdkv,
+    search_document,
+    search_document_async,
+    to_html,
+    to_markdown,
 )
 from mdkv.cli import main
 

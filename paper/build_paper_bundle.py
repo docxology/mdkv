@@ -4,8 +4,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.metadata
-import platform
 import os
+import platform
 import re
 import subprocess
 import sys
@@ -28,6 +28,7 @@ from mdkv import (
 from mdkv.core.errors import (
     ValidationError,
 )
+
 
 def split_front_matter_and_body(markdown_text: str) -> tuple[dict[str, Any], str]:
     """Parse explicit YAML frontmatter without silently discarding bad metadata."""
@@ -325,6 +326,11 @@ def main() -> int:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes((figure_source / relative).read_bytes())
     export_to_files(doc, bundle_dir / "tracks")
+    for track_path in sorted((bundle_dir / "tracks").glob("*.md")):
+        track_text = track_path.read_text(encoding="utf-8")
+        track_path.write_text(
+            track_text.replace("](figures/", "](../figures/"), encoding="utf-8"
+        )
 
     # Emit bundle info
     bundle_info = {
