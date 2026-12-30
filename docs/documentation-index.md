@@ -1,4 +1,4 @@
-# Documentation index — compliance-mdkv
+# Documentation index — MDKV
 
 | Document | Purpose |
 | --- | --- |

@@ -1,7 +1,7 @@
 paper:
   title: 'MDKV: A Multitrack Markdown Container for Structured, Portable Documents'
-  version: 0.12.0
-  date: '2025-08-10'
+  version: '2026.12.29'
+  date: '2026-12-29'
 authors:
 - name: Daniel Ari Friedman
   orcid: 0000-0001-6232-9096
@@ -9,8 +9,13 @@ authors:
   affiliation: Active Inference Institute
   corresponding: true
 publication:
-  doi: 10.5281/zenodo.16790555
-  year: '2025'
+  release_status: unreleased
+  year: '2026'
+  archived_manuscript:
+    version: '1.0'
+    doi: 10.5281/zenodo.16790555
+    date: '2025-08-10'
+    year: '2025'
   github_repository: docxology/mdkv
   repository_url: https://github.com/docxology/mdkv
 metadata:

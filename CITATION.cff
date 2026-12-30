@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
+message: "Cite this development snapshot by commit. The reference below identifies the dated 0.12.0 source."
 type: software
 title: "mdkv"
 authors:
@@ -9,5 +9,15 @@ authors:
 repository-code: "https://github.com/docxology/mdkv"
 abstract: "Python library and CLI for .mdkv, a ZIP container that packs multilingual layered Markdown into one file — seven track types (primary, translation, commentary, code, reference, media_ref, revision) with a YAML manifest, plus regex search, diff, stats, and deterministic filtered HTML/Markdown export. FastAPI GUI included."
 license: Apache-2.0
-version: "0.12.0"
-date-released: "2026-11-08"
+version: "2026.12.29"
+references:
+  - type: software
+    title: "mdkv"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+        orcid: "https://orcid.org/0000-0001-6232-9096"
+    version: "0.12.0"
+    date-released: "2026-11-08"
+    commit: "1dbad9a7997a23a964a6479e9dde9bfec6c1acd1"
+    repository-code: "https://github.com/docxology/mdkv"

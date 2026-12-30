@@ -84,6 +84,8 @@ def test_default_builder_uses_canonical_numbered_manuscript(tmp_path: Path):
     from mdkv import load_mdkv
 
     document = load_mdkv(out)
+    assert "doi" not in document.metadata
+    assert "[DOI:" not in document.tracks["primary"].content.split("\n## ", 1)[0]
     assert list(document.tracks) == ["primary", "references"]
     assert "Добро пожаловать" in document.tracks["primary"].content
     assert "欢迎" in document.tracks["primary"].content
@@ -107,3 +109,29 @@ def test_default_builder_uses_canonical_numbered_manuscript(tmp_path: Path):
         hashlib.sha256((tmp_path / path).read_bytes()).hexdigest() == digest
         for path, digest in checksums.items()
     )
+
+
+def test_native_bundle_keeps_published_doi_but_rejects_mixed_states(tmp_path: Path):
+    from paper.build_paper_bundle import _canonical_manuscript_text
+
+    source = Path(__file__).resolve().parents[1] / "docs/manuscript/config.yaml"
+    config = yaml.safe_load(source.read_text(encoding="utf-8"))
+    record = config["publication"].pop("archived_manuscript")
+    config["paper"].update(version=record["version"], date=record["date"])
+    (tmp_path / "01_intro.md").write_text("# Intro\n", encoding="utf-8")
+    target = tmp_path / "config.yaml"
+
+    def render() -> str:
+        target.write_text(yaml.safe_dump(config), encoding="utf-8")
+        return _canonical_manuscript_text(tmp_path)
+
+    config["publication"]["doi"] = record["doi"]
+    with pytest.raises(ValueError, match="unreleased"):
+        render()
+    config["publication"].pop("release_status")
+    _, header, body = render().split("---", 2)
+    assert yaml.safe_load(header)["doi"] == record["doi"]
+    assert f"[DOI: {record['doi']}](https://doi.org/{record['doi']})" in body
+    config["publication"].pop("doi")
+    with pytest.raises(ValueError, match="requires a current DOI"):
+        render()
