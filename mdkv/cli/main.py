@@ -296,7 +296,8 @@ def validate(path: Path, as_json: bool) -> None:
 @click.option("--types", default=None, help="Comma-separated track types to include (HTML and Markdown)")
 @click.option("--out-dir", type=click.Path(file_okay=False, path_type=Path), default=None,
               help="Export tracks as individual files to this directory")
-@click.option("--metadata-header", is_flag=True, default=False, help="Include YAML frontmatter in Markdown output")
+@click.option("--metadata-header", is_flag=True, default=False,
+              help="Include YAML frontmatter in Markdown or a document head in standalone HTML")
 @click.option("--format", "fmt", type=click.Choice(["markdown", "html", "json", "pdf", "epub", "docx"]), default=None,
               help="Output format (overrides --html; 'json' exports full document as JSON; pdf/epub/docx require pandoc)")
 @_handle_load_errors

@@ -111,7 +111,7 @@ These headers are informational; they are not required in individual track files
 
 ## Metadata header
 
-When exporting with `metadata_header=True`, a YAML frontmatter block is prepended:
+Markdown export with `metadata_header=True` prepends YAML frontmatter.
 
 ```yaml
 ---
@@ -121,6 +121,12 @@ version: 0.1
 created: 2025-01-01T00:00:00
 ---
 ```
+
+HTML export normally returns a fragment. With `metadata_header=True`, it
+returns a standalone document. The head contains the escaped title, one
+author tag per author, version, creation time and additional metadata under
+names prefixed with `mdkv:`. The body contains only the selected tracks,
+rendered with raw HTML disabled.
 
 ## Structural loading versus editorial validity
 

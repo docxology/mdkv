@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository security policy (`SECURITY.md`) with private vulnerability reporting instructions.
 
 ### Fixed
+- HTML export with `--metadata-header` puts document metadata in the head and keeps Markdown frontmatter and track comments out of the body.
 - `mdkv init` reports save I/O failures as a clean `ERROR:` message instead of a traceback.
 - Default tests no longer assert absolute wall-clock thresholds; functional benchmark checks remain.
 - Dependabot uv updates resolve across the supported Python 3.11/3.15 splits; docutils is constrained below 0.23 on Python <3.13.

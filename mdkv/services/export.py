@@ -85,15 +85,27 @@ def to_html(
 
     By default renders all ``primary`` tracks in document order.
     If ``include_track_types`` is provided, renders those track types instead.
-    If ``metadata_header`` is True, includes YAML frontmatter in the source
-    before rendering (useful for standalone HTML documents).
+    If ``metadata_header`` is True, wrap the rendered fragment in a standalone
+    document with escaped title and metadata in the HTML head.
     """
     md = MarkdownIt("commonmark", {"html": False}).enable("table")
     include = set(include_track_types) if include_track_types is not None else {"primary"}
     source = "\n\n".join(t.content for t in doc.tracks.values() if t.track_type in include)
-    if metadata_header:
-        source = to_markdown(doc, include_track_types=list(include), metadata_header=True)
-    return str(md.render(source))
+    body = str(md.render(source))
+    if not metadata_header:
+        return body
+
+    head = ['<meta charset="utf-8">', f"<title>{escape(doc.title)}</title>"]
+    head.extend(f'<meta name="author" content="{escape(author)}">' for author in doc.authors)
+    head.append(f'<meta name="version" content="{escape(doc.version)}">')
+    head.append(f'<meta name="created" content="{doc.created.isoformat()}">')
+    for key, value in doc.metadata.items():
+        if key not in {"title", "author", "authors", "version", "created"}:
+            head.append(f'<meta name="mdkv:{escape(key)}" content="{escape(value)}">')
+    return (
+        "<!doctype html>\n<html>\n<head>\n" + "\n".join(head)
+        + f"\n</head>\n<body>{body}</body>\n</html>\n"
+    )
 
 
 def export_to_files(
