@@ -139,6 +139,9 @@ uv run mdkv export doc.mdkv --format docx
 # Markdown with YAML frontmatter
 uv run mdkv export doc.mdkv --metadata-header > out.md
 
+# Standalone HTML with document metadata in the head
+uv run mdkv export doc.mdkv --html --metadata-header > out.html
+
 # Export tracks as individual files to a directory
 uv run mdkv export --out-dir tracks_out/ doc.mdkv
 

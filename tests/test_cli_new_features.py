@@ -123,6 +123,17 @@ def test_cli_export_metadata_header(tmp_path: Path):
     assert "title: T" in r.output
 
 
+def test_cli_html_metadata_header(tmp_path: Path):
+    path = _make_doc(tmp_path)
+    for options in (["--html"], ["--format", "html"]):
+        result = CliRunner().invoke(main, ["export", str(path), *options, "--metadata-header"])
+        assert result.exit_code == 0, result.output
+        assert "<title>T</title>" in result.output
+        assert '<meta name="author" content="A">' in result.output
+        assert result.output.split("<body>")[1].split("</body>")[0].strip() == "<h1>Original</h1>"
+        assert "title: T" not in result.output and "&lt;!--" not in result.output
+
+
 def test_gui_document_update_version_and_metadata(tmp_path: Path):
     """Test that GUI /api/document POST supports version and metadata updates."""
     from fastapi.testclient import TestClient

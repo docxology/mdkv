@@ -48,9 +48,32 @@ def test_to_markdown_no_metadata_header_by_default():
 
 
 def test_to_html_with_metadata_header():
-    d = _doc()
-    html = to_html(d, include_track_types=["primary"], metadata_header=True)
-    assert "<" in html  # valid HTML output
+    doc = _doc()
+    doc.title = "A & B </title><script>"
+    doc.authors = ['A "quoted" name', "B & C"]
+    doc.metadata.update({"author": "spoof", 'a"b': '<tag> & "text"'})
+    doc.tracks["p"].content = "# Heading\n\n<script>inert</script>"
+    html = to_html(doc, metadata_header=True)
+    head, body = html.split("<body>")
+    assert head.startswith("<!doctype html>")
+    assert "<title>A &amp; B &lt;/title&gt;&lt;script&gt;</title>" in head
+    assert '<meta name="author" content="A &quot;quoted&quot; name">' in head
+    assert '<meta name="author" content="B &amp; C">' in head
+    assert '<meta name="version" content="1.0.0">' in head
+    assert '<meta name="created" content="2025-01-01T00:00:00">' in head
+    assert '<meta name="mdkv:a&quot;b" content="&lt;tag&gt; &amp; &quot;text&quot;">' in head
+    assert "spoof" not in html and "<script>" not in html
+    assert body.split("</body>")[0] == to_html(doc)
+    assert "<h1>Heading</h1>" in body and "&lt;script&gt;" in body
+    assert "HELLO world" not in body
+
+
+def test_html_metadata_keeps_explicit_track_filters():
+    doc = _doc()
+    for selection in (["translation"], ["primary", "translation"], []):
+        html = to_html(doc, include_track_types=selection, metadata_header=True)
+        body = html.split("<body>")[1].split("</body>")[0]
+        assert body == to_html(doc, include_track_types=selection)
 
 
 def test_to_markdown_metadata_header_includes_custom_metadata():
