@@ -4,6 +4,11 @@ The [canonical manuscript](https://github.com/docxology/mdkv/tree/main/docs/manu
 holds the numbered sections, configured publication metadata, bibliography,
 and graphical abstract. Output formats are specified in its `config.yaml`.
 
+For a development snapshot, set `publication.release_status` to
+`unreleased` and omit `publication.doi`. The 2025 deposit is recorded
+under `publication.archived_manuscript`. The native builder uses only an
+explicit current publication DOI for the title link and document metadata.
+
 ## Native bundle
 
 After [installing the project](usage.md), run from the

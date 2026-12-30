@@ -145,8 +145,16 @@ def _canonical_manuscript_text(directory: Path) -> str:
         "version": paper["version"],
         "orcid": author["orcid"],
         "email": author["email"],
-        "doi": config["publication"]["doi"],
     }
+    publication = config["publication"]
+    doi = publication.get("doi")
+    if publication.get("release_status") == "unreleased":
+        if doi is not None:
+            raise ValueError("An unreleased manuscript must omit the current DOI")
+    elif not isinstance(doi, str) or not doi.strip():
+        raise ValueError("A published manuscript requires a current DOI")
+    else:
+        front_matter["doi"] = doi
 
     sources = sorted(directory.glob("[0-9][0-9]_*.md"))
     if not sources:
@@ -169,9 +177,10 @@ def _canonical_manuscript_text(directory: Path) -> str:
     title_block = (
         f"# {paper['title']}\n\n**{authors}**  \n"
         f"[ORCID: {author['orcid']}](https://orcid.org/{author['orcid']})  \n"
-        f"<{author['email']}>  \n{paper['date']}  \n"
-        f"[DOI: {front_matter['doi']}](https://doi.org/{front_matter['doi']})"
+        f"<{author['email']}>  \n{paper['date']}"
     )
+    if doi:
+        title_block += f"  \n[DOI: {doi}](https://doi.org/{doi})"
     header = yaml.safe_dump(front_matter, sort_keys=False)
     return "---\n" + header + "---\n\n" + "\n\n".join((title_block, *sections)) + "\n"
 
