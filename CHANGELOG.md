@@ -14,7 +14,7 @@ and new development uses [calendar versions](docs/guides/versioning-and-releases
 - HTML export with `--metadata-header` puts document metadata in the head and keeps Markdown frontmatter and track comments out of the body.
 - `mdkv init` reports save I/O failures as a clean `ERROR:` message instead of a traceback.
 - Default tests no longer assert absolute wall-clock thresholds; functional benchmark checks remain.
-- Dependabot uv updates resolve across the supported Python 3.11/3.15 splits; docutils is constrained below 0.23 on Python <3.13.
+- Separate the Python 3.13+ Sphinx build from the Python 3.11+ package and test environment. Lock Docutils 0.23.2 and resume Dependabot updates for both documentation tools.
 - The CI workflow is enabled again so the documented build, test and docs gates run on pull requests.
 - Paper-bundle figure staging now copies only image assets, so `docs/manuscript/figures/AGENTS.md` and `README.md` are no longer published or checksummed; Sphinx excludes nested `AGENTS.md` guidance pages while keeping `api/README.html`.
 
