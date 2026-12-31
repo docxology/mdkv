@@ -35,7 +35,7 @@ and the loopback GUI.
 ## Development
 
 Use the [verification guide](docs/verification.md) to run tests and build the
-Sphinx site. See the [contribution guide](CONTRIBUTING.md),
+Sphinx site with Python 3.13 or newer. See the [contribution guide](CONTRIBUTING.md),
 [release history](CHANGELOG.md), and [backlog](docs/TODO.md).
 
 ## Citation and license

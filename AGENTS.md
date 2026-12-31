@@ -52,7 +52,7 @@ focused tests with `--tests` and pytest arguments.
 
 ## Gotchas (local env, 2026-08-31)
 
-- The contributor pin selects CPython 3.15. Run `uv sync --locked --extra dev` to prepare its locked environment. The [publication guide](docs/publication.md) uses a separate Python 3.14 renderer.
+- The contributor pin selects CPython 3.15. Run `uv sync --locked --extra dev` for tests. Add `--group docs` for Sphinx on Python 3.13 or newer. The [publication guide](docs/publication.md) uses a separate Python 3.14 renderer.
 
 ## Round 2 additions (2026-08-31)
 

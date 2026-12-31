@@ -19,8 +19,8 @@ uv run pytest -q
 # Run tests with coverage
 uv run pytest -q --cov=mdkv --cov-report=term-missing
 
-# Build docs
-uv run sphinx-build -W --keep-going -b html docs docs/_build/html
+# Build docs with Python 3.13 or newer. The project pin selects Python 3.15.
+uv run --locked --extra dev --group docs sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
 Quality/release checks also run `uv run ruff check mdkv`, `uv run mypy mdkv`,
@@ -86,7 +86,7 @@ are separate checks, not established by mocked orchestration tests.
 
 - [ ] Tests pass: `uv run pytest -q`
 - [ ] Coverage maintained: `uv run pytest -q --cov=mdkv`
-- [ ] Docs build: `uv run sphinx-build -b html docs docs/_build/html`
+- [ ] Docs build: `uv run --locked --extra dev --group docs sphinx-build -W --keep-going -b html docs docs/_build/html`
 - [ ] No deprecation warnings from our code
 - [ ] CHANGELOG.md updated (if user-facing changes)
 - [ ] `.cursorrules` updated (if API surface changed)
