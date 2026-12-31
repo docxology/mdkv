@@ -131,6 +131,11 @@ CLI
 GUI Server
 ----------
 
+With FastAPI 0.170.0 or newer, ``HEAD /api/status`` returns the same status
+as ``GET /api/status`` without a response body. MDKV also supports older
+FastAPI versions, which may return ``405 Method Not Allowed`` for ``HEAD``.
+Use ``GET`` to check status across all supported versions.
+
 .. automodule:: mdkv.gui.server
    :members:
    :show-inheritance:

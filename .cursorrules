@@ -90,6 +90,7 @@
 - CLI catches `FileNotFoundError`, `MDKVFormatError`, `re.error` with clean messages
 
 ## GUI API Endpoints
+- With FastAPI 0.170.0+, `HEAD` uses the matching `GET` route. Keep GUI `GET` handlers read-only.
 - CRUD: `/api/document`, `/api/document/json`, `/api/track` (GET/DELETE query id, PUT body id, POST upsert), `/api/tracks`, `/api/open`, `/api/save` (optional explicit Save As path)
 - Render: `/api/render/html`, `/api/render/markdown`, `/api/render/track_html`,
   `/api/render/all_html`, `/api/render/tracks_html`
