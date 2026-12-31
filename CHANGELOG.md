@@ -8,6 +8,9 @@ and new development uses [calendar versions](docs/guides/versioning-and-releases
 ## [Unreleased]
 
 ### Added
+- The locked FastAPI 0.170.0 now handles GUI `HEAD` requests on `GET` routes.
+  For example, `HEAD /api/status` returns the status of `GET /api/status`
+  without the response body.
 - Repository security policy (`SECURITY.md`) with private vulnerability reporting instructions.
 
 ### Fixed
