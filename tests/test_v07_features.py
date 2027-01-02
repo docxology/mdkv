@@ -85,6 +85,14 @@ def test_cli_export_json_with_types(tmp_path: Path):
 
 # === CLI batch ===
 
+@pytest.mark.parametrize("args", [["validate"], ["validate", "--json"], ["stats"]])
+def test_cli_batch_requires_paths(args: list[str]):
+    result = CliRunner().invoke(main, ["batch", *args])
+    assert result.exit_code == 2
+    assert result.stdout == ""
+    assert "Missing argument 'PATHS...'" in result.stderr
+
+
 def test_cli_batch_validate(tmp_path: Path):
     p1 = _make_doc(tmp_path)
     p2 = tmp_path / "doc2.mdkv"

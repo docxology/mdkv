@@ -459,7 +459,7 @@ def batch_group() -> None:
 
 
 @batch_group.command("validate")
-@click.argument("paths", nargs=-1, type=click.Path(dir_okay=False, path_type=Path))
+@click.argument("paths", nargs=-1, required=True, type=click.Path(dir_okay=False, path_type=Path))
 @click.option("--json", "as_json", is_flag=True, help="Output as JSON")
 @_handle_load_errors
 def batch_validate(paths: tuple[Path, ...], as_json: bool) -> None:
@@ -483,7 +483,7 @@ def batch_validate(paths: tuple[Path, ...], as_json: bool) -> None:
 
 
 @batch_group.command("stats")
-@click.argument("paths", nargs=-1, type=click.Path(dir_okay=False, path_type=Path))
+@click.argument("paths", nargs=-1, required=True, type=click.Path(dir_okay=False, path_type=Path))
 @_handle_load_errors
 def batch_stats(paths: tuple[Path, ...]) -> None:
     """Show stats for multiple documents."""
