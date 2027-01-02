@@ -180,7 +180,8 @@ uv run mdkv stats doc.mdkv
 ```
 
 Shows track count, types breakdown, languages, metadata keys, and total
-character/line counts.
+character and line counts. LF, CRLF, and CR are line endings. A final
+line ending finishes the current line, and empty tracks contribute zero lines.
 
 ## Metadata
 

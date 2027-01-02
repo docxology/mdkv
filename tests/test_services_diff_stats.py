@@ -1,6 +1,8 @@
 """Tests for shared diff_documents and compute_stats services."""
 from datetime import datetime
 
+import pytest
+
 from mdkv.core.model import MDKVDocument, Track
 from mdkv.services.diff import DiffResult, diff_documents
 from mdkv.services.stats import compute_stats
@@ -150,3 +152,25 @@ def test_stats_empty_doc():
     assert stats.total_characters == 0
     assert stats.total_lines == 0
     assert stats.tracks_by_type == {}
+
+
+@pytest.mark.parametrize(
+    ("content", "lines"),
+    [
+        ("", 0),
+        ("Alpha", 1),
+        ("Alpha\nBeta\n", 2),
+        ("Alpha\r\nBeta\r\n", 2),
+        ("Alpha\rBeta", 2),
+        ("\n", 1),
+        ("Alpha\n\n", 2),
+    ],
+)
+def test_stats_counts_source_lines_without_a_phantom_last_line(content, lines):
+    doc = MDKVDocument(title="Line endings", authors=["A"], created=datetime(2025, 1, 1))
+    doc.add_track(Track("p", "primary", "en", "tracks/p.md", content))
+
+    stats = compute_stats(doc)
+
+    assert stats.total_lines == lines
+    assert stats.total_characters == len(content)

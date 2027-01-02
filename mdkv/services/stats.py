@@ -35,10 +35,18 @@ class DocumentStats:
         }
 
 
+def _count_lines(text: str) -> int:
+    """Count Markdown source lines, treating a CRLF pair as one ending."""
+    endings = text.count("\n") + text.count("\r") - text.count("\r\n")
+    if text and not text.endswith(("\n", "\r")):
+        return endings + 1
+    return endings
+
+
 def compute_stats(doc: MDKVDocument) -> DocumentStats:
     """Compute statistics about an MDKV document."""
     total_chars = sum(len(t.content) for t in doc.tracks.values())
-    total_lines = sum(t.content.count("\n") + 1 for t in doc.tracks.values())
+    total_lines = sum(_count_lines(t.content) for t in doc.tracks.values())
     return DocumentStats(
         title=doc.title,
         version=doc.version,
