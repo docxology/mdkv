@@ -170,9 +170,9 @@ def move_track_cmd(path: Path, track_id: str, after_id: str | None) -> None:
     doc = load_mdkv(path)
     try:
         doc.move_track(track_id, after_id)
-    except KeyError:
-        click.echo(f"ERROR: track '{track_id}' not found", err=True)
-        raise SystemExit(1)
+    except KeyError as exc:
+        click.echo(f"ERROR: track '{exc.args[0]}' not found", err=True)
+        raise SystemExit(1) from exc
     save_mdkv(doc, path)
     click.echo("OK")
 
