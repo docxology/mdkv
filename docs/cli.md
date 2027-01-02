@@ -222,7 +222,8 @@ uv run mdkv batch validate *.mdkv --json
 uv run mdkv batch stats doc1.mdkv doc2.mdkv
 ```
 
-Both batch commands report all peers, then exit 1 if any input failed.
+Both batch commands require at least one path and exit 2 when no paths are supplied.
+They report all supplied files, then exit 1 if any input failed.
 
 ## Shell Completions
 
