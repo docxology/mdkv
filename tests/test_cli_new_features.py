@@ -115,6 +115,20 @@ def test_cli_validate_json_error(tmp_path: Path):
     assert "error" in data
 
 
+def test_cli_validate_json_reports_unloadable_containers(tmp_path: Path):
+    broken = tmp_path / "not-a-container.mdkv"
+    broken.write_bytes(b"not a container")
+
+    for path in (tmp_path / "missing.mdkv", broken):
+        result = CliRunner().invoke(main, ["validate", str(path), "--json"])
+
+        assert result.exit_code == 1
+        assert result.stderr == ""
+        payload = json.loads(result.stdout)
+        assert payload["ok"] is False
+        assert payload["error"]
+
+
 def test_cli_export_metadata_header(tmp_path: Path):
     p = _make_doc(tmp_path)
     r = CliRunner().invoke(main, ["export", str(p), "--metadata-header"])

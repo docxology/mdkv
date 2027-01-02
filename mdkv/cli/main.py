@@ -20,6 +20,9 @@ from mdkv.services.stats import compute_stats
 from mdkv.storage import MDKVFormatError, load_mdkv, save_mdkv
 
 
+_CLI_INPUT_ERRORS = (OSError, MDKVFormatError, ValidationError, ValueError, KeyError, TimeoutError)
+
+
 def _handle_load_errors(fn):
     """Report expected container, input, validation and filesystem failures cleanly."""
     import functools
@@ -28,7 +31,7 @@ def _handle_load_errors(fn):
     def wrapper(*args, **kwargs):
         try:
             return fn(*args, **kwargs)
-        except (OSError, MDKVFormatError, ValidationError, ValueError, KeyError, TimeoutError) as e:
+        except _CLI_INPUT_ERRORS as e:
             click.echo(f"ERROR: {e}", err=True)
             raise SystemExit(1) from e
     return wrapper
@@ -264,7 +267,13 @@ def search_cmd(path: Path, pattern: str, types: str, languages: str, case_insens
 @_handle_load_errors
 def validate(path: Path, as_json: bool) -> None:
     """Validate the document and report issues."""
-    doc = load_mdkv(path)
+    try:
+        doc = load_mdkv(path)
+    except _CLI_INPUT_ERRORS as e:
+        if not as_json:
+            raise
+        click.echo(json.dumps({"ok": False, "error": str(e)}, indent=2))
+        raise SystemExit(1) from e
     try:
         issues = validate_document(doc)
         if as_json:
