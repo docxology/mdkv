@@ -56,10 +56,20 @@ def test_cli_move_track_to_first(tmp_path: Path):
     assert ids[0] == "notes"
 
 
-def test_cli_move_track_missing(tmp_path: Path):
-    p = _make_doc(tmp_path)
-    r = CliRunner().invoke(main, ["move-track", str(p), "--id", "nonexistent"])
-    assert r.exit_code != 0
+@pytest.mark.parametrize(
+    ("track_id", "after_id"),
+    [("nonexistent", "primary"), ("notes", "nonexistent")],
+)
+def test_cli_move_track_missing(tmp_path: Path, track_id: str, after_id: str):
+    path = _make_doc(tmp_path)
+    before = path.read_bytes()
+    result = CliRunner().invoke(
+        main, ["move-track", str(path), "--id", track_id, "--after-id", after_id]
+    )
+    assert result.exit_code == 1
+    assert result.stdout == ""
+    assert result.stderr == "ERROR: track 'nonexistent' not found\n"
+    assert path.read_bytes() == before
 
 
 # === CLI export --format json with --types ===

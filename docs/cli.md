@@ -99,6 +99,9 @@ uv run mdkv move-track doc.mdkv --id notes --after-id primary
 uv run mdkv move-track doc.mdkv --id notes   # move to first position
 ```
 
+If the track or its predecessor is missing, `move-track` reports the missing
+ID on stderr and exits with status 1.
+
 ## History & Incremental Save
 
 ```bash
