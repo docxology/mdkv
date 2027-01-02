@@ -19,7 +19,6 @@ from mdkv.services.search import search_document
 from mdkv.services.stats import compute_stats
 from mdkv.storage import MDKVFormatError, load_mdkv, save_mdkv
 
-
 _CLI_INPUT_ERRORS = (OSError, MDKVFormatError, ValidationError, ValueError, KeyError, TimeoutError)
 
 
